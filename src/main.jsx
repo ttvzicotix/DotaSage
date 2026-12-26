@@ -9,6 +9,7 @@ import './styles/gameplan-v2.css';
 import './styles/viewport-resilience.css';
 import './styles/matchup-atlas.css';
 import './styles/draft-upgrade.css';
+import './styles/clean-grid.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
