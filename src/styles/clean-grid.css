@@ -122,6 +122,44 @@
 
 .sage-advisor {
   overflow: hidden !important;
+  padding: 16px !important;
+}
+
+/* Keep the top recommended hero balanced instead of oversized. */
+.sage-pick--featured {
+  display: grid !important;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  margin: 12px 0 !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+}
+
+.sage-pick--featured .sage-pick-portrait {
+  min-height: 112px !important;
+  max-height: 128px !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+}
+
+.sage-pick--featured .sage-pick-content {
+  padding: 14px 16px !important;
+  gap: 8px !important;
+}
+
+.sage-pick--featured .sage-pick-heading h3 {
+  font-size: 1.32rem !important;
+  margin-top: 2px !important;
+}
+
+.sage-pick--featured .sage-pick-fit b {
+  font-size: 1.35rem !important;
+}
+
+.patch-context--footer {
+  margin: 6px 2px 0 !important;
+  font-size: 0.72rem !important;
+  opacity: 0.56 !important;
+  text-align: center !important;
 }
 
 @media (max-width: 980px) {

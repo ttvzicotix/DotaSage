@@ -1040,12 +1040,8 @@ export default function App() {
 
         <main className="center-stage">
           <HeroGrid allHeroes={heroes} roleHeroes={roleEligibleHeroes} heroes={filteredHeroes} scores={scoreBundle.scores} stateForHero={stateForHero} onAction={actOnHero} onPrefetchEvidence={prefetchCounterEvidence} query={query} setQuery={setQuery} attr={attr} setAttr={setAttr} loadingLive={matrixLoading || rosterLoading} laneFilter={laneFilter} setLaneFilter={setLaneFilter} playerSide={playerSide} />
-          <nav className="draft-workspace-tabs" aria-label="Draft workspace">
-            <button aria-pressed={draftTab === 'picks'} onClick={() => setDraftTab('picks')}>Hero suggestions</button>
-            <button aria-pressed={draftTab === 'comparison'} onClick={() => setDraftTab('comparison')}>Team comparison & synergy</button>
-          </nav>
-          <p className="patch-context">Patch {patch.id} · Live provider statistics may include earlier patches. Meta rankings are provisional; matchup and synergy samples are historical.</p>
-          {draftTab === 'comparison' ? <MatchupAtlas hero={draft.self} allies={draft.allies} enemies={draft.enemies} patch={patch} /> : <RecommendationPanel onRefreshAlternatives={refreshAlternatives} recommendations={recommendations} enemyForecast={enemyForecast} forecastLoading={forecastLoading} onPick={actOnHero} draftComplete={draftComplete} allyCount={draft.allies.length} enemyCount={draft.enemies.length} laneLabel={laneLabels[laneFilter]} laneFilter={laneFilter} setLaneFilter={setLaneFilter} matrixLoading={matrixLoading} advisorMode={advisorMode} setAdvisorMode={setAdvisorMode} playerSide={playerSide} patch={patch} providerStatus={providerStatus} />}
+          <RecommendationPanel onRefreshAlternatives={refreshAlternatives} recommendations={recommendations} enemyForecast={enemyForecast} forecastLoading={forecastLoading} onPick={actOnHero} draftComplete={draftComplete} allyCount={draft.allies.length} enemyCount={draft.enemies.length} laneLabel={laneLabels[laneFilter]} laneFilter={laneFilter} setLaneFilter={setLaneFilter} matrixLoading={matrixLoading} advisorMode={advisorMode} setAdvisorMode={setAdvisorMode} playerSide={playerSide} patch={patch} providerStatus={providerStatus} />
+          <p className="patch-context patch-context--footer">Patch {patch.id} · Live provider statistics may include earlier patches. Meta rankings are provisional; matchup and synergy samples are historical.</p>
 
 
         </main>
