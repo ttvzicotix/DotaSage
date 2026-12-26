@@ -1,0 +1,152 @@
+/* Clean non-overlapping layout lock — intentionally imported last.
+ * Prevents the right draft/recommendation column from sliding over the left
+ * Draft Board / Lineups rail or clipping Draft Intel at laptop widths.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip !important;
+}
+
+.command-layout,
+.command-layout.beginner-layout {
+  display: grid !important;
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  gap: 20px !important;
+  width: min(1680px, 100%) !important;
+  max-width: 1680px !important;
+  margin: 0 auto !important;
+  padding: 18px 20px 40px !important;
+  align-items: start !important;
+  overflow: visible !important;
+}
+
+.command-layout > .left-rail,
+.command-layout.beginner-layout > .left-rail {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+.command-layout > .center-stage,
+.command-layout.beginner-layout > .center-stage {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+.command-layout > .draft-insights,
+.command-layout.beginner-layout > .draft-insights {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 16px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #12121a !important;
+}
+
+/* Keep sticky board contained cleanly inside left rail */
+.left-rail > .draft-board,
+.beginner-layout .draft-board {
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  padding: 14px !important;
+}
+
+.left-rail .team-columns {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+.left-rail .team-block,
+.left-rail .draft-slot,
+.left-rail .player-connect,
+.left-rail .player-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.center-stage > *,
+.sage-advisor,
+.hero-browser,
+.draft-workspace-tabs {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.draft-workspace-tabs {
+  margin: 4px 0 0 !important;
+}
+
+.patch-context {
+  margin: 2px 0 !important;
+}
+
+.sage-advisor {
+  overflow: hidden !important;
+}
+
+@media (max-width: 980px) {
+  .command-layout,
+  .command-layout.beginner-layout {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto !important;
+    padding: 12px 12px 32px !important;
+  }
+
+  .command-layout > .left-rail,
+  .command-layout.beginner-layout > .left-rail {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .command-layout > .center-stage,
+  .command-layout.beginner-layout > .center-stage {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  .command-layout > .draft-insights,
+  .command-layout.beginner-layout > .draft-insights {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+}
